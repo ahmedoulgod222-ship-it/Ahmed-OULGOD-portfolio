@@ -37,7 +37,7 @@ export const ROUTES: RouteMeta[] = [
     label: 'About',
     title: 'About — Ahmed Oulgod',
     description:
-      'About Ahmed Oulgod, a software developer at 1337 Coding School (42 Network) focused on cybersecurity and Linux: story, education and toolbox.',
+      'About Ahmed Oulgod, a software developer at 1337 Coding School (42 Network) focused on cybersecurity and Linux, who also studies Electronics & Systems at Ibn Zohr University: story, systems & electronics, education and toolbox.',
   },
   {
     id: 'work',
@@ -52,7 +52,7 @@ export const ROUTES: RouteMeta[] = [
     label: 'Journey',
     title: 'Journey — Ahmed Oulgod',
     description:
-      'Ahmed Oulgod’s path as a developer, from Linux and cybersecurity to building real websites and 1337, and the areas he focuses on today.',
+      'Ahmed Oulgod’s path as a developer, from Linux and cybersecurity to building real websites and 1337, his role as Software Developer at GDG on Campus Universiapolis Agadir, and the areas he focuses on today.',
   },
   {
     id: 'contact',
@@ -77,6 +77,32 @@ export const matchRoute = (path: string) => ROUTES.find((r) => r.path === normal
 type Ctx = { path: string; route: RouteMeta; navigate: (to: string) => void }
 const RouterContext = createContext<Ctx | null>(null)
 
+/**
+ * Scroll a section into view, then correct once more after fonts and images
+ * above it have settled, unless the visitor has started scrolling themselves.
+ */
+function scrollToHash(id: string) {
+  let touched = false
+  const stop = () => (touched = true)
+  const opts = { once: true, passive: true } as const
+  window.addEventListener('wheel', stop, opts)
+  window.addEventListener('touchstart', stop, opts)
+  window.addEventListener('keydown', stop, opts)
+  const go = () => {
+    if (!touched) document.getElementById(id)?.scrollIntoView()
+  }
+  go()
+  requestAnimationFrame(go)
+  document.fonts?.ready.then(() => requestAnimationFrame(go))
+  window.setTimeout(go, 450)
+  window.setTimeout(() => {
+    go()
+    window.removeEventListener('wheel', stop)
+    window.removeEventListener('touchstart', stop)
+    window.removeEventListener('keydown', stop)
+  }, 1100)
+}
+
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function setMeta(selector: string, attr: string, value: string) {
@@ -90,7 +116,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   const commit = useCallback((next: string, hash: string) => {
     flushSync(() => setPath(next))
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+    if (hash) scrollToHash(hash.slice(1))
     else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [])
 
@@ -115,9 +141,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const id = window.location.hash.slice(1)
     if (!id) return
-    const go = () => document.getElementById(decodeURIComponent(id))?.scrollIntoView()
-    requestAnimationFrame(go)
-    document.fonts?.ready.then(() => requestAnimationFrame(go))
+    scrollToHash(decodeURIComponent(id))
   }, [])
 
   // Back / forward

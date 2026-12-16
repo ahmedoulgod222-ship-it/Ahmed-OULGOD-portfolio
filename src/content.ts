@@ -145,3 +145,47 @@ export const EDUCATION = [
     status: 'Ongoing',
   },
 ]
+
+// ───────────────────────── Systems & Electronics (About) ─────────────────────────
+// Confirmed by Ahmed: enjoys inventing and experimenting; studies and explores
+// Electronics & Systems at Ibn Zohr University; interested in robotics and Arduino;
+// explores how hardware, circuits, microcontrollers and technical systems work.
+// No specific projects, devices or courses are claimed.
+export const SYSTEMS = {
+  lead: 'I enjoy inventing things and experimenting with ideas — and following them all the way down, from the software to the electronic circuits, microcontrollers and systems underneath.',
+  spec: [
+    { k: 'Studying', v: 'Electronics & Systems', note: 'Ibn Zohr University' },
+    { k: 'Drawn to', v: 'Robotics · Arduino' },
+    { k: 'Exploring', v: 'Hardware, circuits, microcontrollers & technical systems' },
+    { k: 'Method', v: 'Invent → experiment → understand' },
+  ],
+  /** Callouts on the illustration: they describe what is in the picture. */
+  marks: [
+    { n: '01', label: 'Soldering iron', x: 45.6, y: 71.4 },
+    { n: '02', label: 'Helping hands & magnifier', x: 59.2, y: 53.5 },
+    { n: '03', label: 'Board layout on screen', x: 76, y: 37 },
+    { n: '04', label: 'Breadboard & jumper wires', x: 80, y: 91 },
+    { n: '05', label: 'Reading list: electronics, embedded systems, architecture, OS', x: 17, y: 88 },
+  ],
+  chain: [
+    { n: '01', k: 'Invent', text: 'Start from an idea and sketch how it could work.' },
+    { n: '02', k: 'Circuit', text: 'Components, current and how a circuit behaves.' },
+    { n: '03', k: 'Microcontroller', text: 'Arduino-style boards that sense, decide and act.' },
+    { n: '04', k: 'Robot', text: 'Where code, electronics and mechanics meet.' },
+    { n: '05', k: 'System', text: 'Hardware and software, working as one.' },
+  ],
+} as const
+
+// ───────────────────────── GDG experience (Journey) ─────────────────────────
+// Confirmed by Ahmed: Software Developer — GDG on Campus Universiapolis Agadir.
+// No dates, events, responsibilities or results are claimed until he confirms them.
+export const GDG = {
+  role: 'Software Developer',
+  org: 'GDG on Campus Universiapolis Agadir',
+  rows: [
+    { k: 'Role', v: 'Software Developer', text: '' },
+    { k: 'Community', v: 'GDG on Campus Universiapolis Agadir', text: 'A student developer community on the Universiapolis campus.' },
+    { k: 'Programme', v: 'Google Developer Groups on Campus', text: 'University-based groups for students interested in Google developer technologies.' },
+    { k: 'Location', v: 'Agadir, Morocco', text: '' },
+  ],
+} as const

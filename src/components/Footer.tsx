@@ -1,5 +1,12 @@
 import { LINKS } from '@/content'
+import { Fragment } from 'react'
 import { Link, ROUTES } from '@/router'
+
+/** Deep links to sections inside a page. */
+const SUB: Partial<Record<string, { to: string; label: string }>> = {
+  about: { to: '/about#systems', label: 'Systems & Electronics' },
+  journey: { to: '/journey#gdg', label: 'GDG on Campus' },
+}
 
 export default function Footer() {
   const toTop = () => {
@@ -16,9 +23,14 @@ export default function Footer() {
           <nav aria-label="Footer pages" className="footer__col">
             <p className="footer__k">Pages</p>
             {ROUTES.map((r) => (
-              <Link key={r.id} to={r.path}>
-                {r.label}
-              </Link>
+              <Fragment key={r.id}>
+                <Link to={r.path}>{r.label}</Link>
+                {SUB[r.id] && (
+                  <Link to={SUB[r.id]!.to} className="footer__sub">
+                    {SUB[r.id]!.label}
+                  </Link>
+                )}
+              </Fragment>
             ))}
           </nav>
           <nav aria-label="Social" className="footer__col">

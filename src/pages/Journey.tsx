@@ -5,6 +5,7 @@ import { useReducedMotion, useScrollProgress, useTyped } from '@/hooks'
 import terminal from '@/assets/art/terminal.webp'
 import floppy from '@/assets/art/floppy.webp'
 import { AvatarSlot } from '@/avatar/Avatar'
+import Gdg from '@/components/Gdg'
 
 function Path() {
   const ref = useRef<HTMLDivElement>(null)
@@ -70,6 +71,8 @@ export default function Journey() {
           <Path />
         </div>
       </section>
+
+      <Gdg />
 
       <section className="syllabus" aria-labelledby="syllabus-title" data-av="laptop" data-av-say="What I’m working on.">
         <div className="wrap">

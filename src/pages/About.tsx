@@ -4,6 +4,7 @@ import { EDUCATION, FACTS, TOOLBOX } from '@/content'
 import penguin from '@/assets/hero/dev-penguin.webp'
 import eye from '@/assets/hero/art-eye.webp'
 import { AvatarSlot } from '@/avatar/Avatar'
+import Systems from '@/components/Systems'
 
 export default function About() {
   const [current, ...rest] = EDUCATION
@@ -88,10 +89,12 @@ export default function About() {
         </div>
       </section>
 
+      <Systems />
+
       {/* Education */}
       <section className="edu" aria-labelledby="edu-title" data-av="read" data-av-say="Studying at 1337.">
         <div className="wrap">
-          <Kicker n="02">Education</Kicker>
+          <Kicker n="03">Education</Kicker>
           <h2 id="edu-title" className="sr-only">
             Education
           </h2>
@@ -124,7 +127,7 @@ export default function About() {
       {/* Toolbox as typography */}
       <section className="tools" aria-labelledby="tools-title" data-av="laptop" data-av-say="My everyday toolkit.">
         <div className="wrap">
-          <Kicker n="03">Toolbox</Kicker>
+          <Kicker n="04">Toolbox</Kicker>
           <h2 id="tools-title" className="tools__title rv">
             Tools I <em>work with</em>
           </h2>
