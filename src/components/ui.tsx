@@ -36,10 +36,23 @@ export function Kicker({ n, children }: { n?: string; children: ReactNode }) {
 }
 
 /** Oversized link to the next page that closes every page. */
-export function NextPage({ to, label, title, note }: { to: string; label: string; title: ReactNode; note: string }) {
+export function NextPage({
+  to,
+  label,
+  title,
+  note,
+  say,
+}: {
+  to: string
+  label: string
+  title: ReactNode
+  note: string
+  /** What the avatar says when this block scrolls into view. */
+  say?: string
+}) {
   return (
-    <section className="next" aria-label={`Next: ${label}`}>
-      <Link to={to} className="next__link">
+    <section className="next" aria-label={`Next: ${label}`} data-av="point" data-av-say={say}>
+      <Link to={to} className="next__link" data-av-hover="point" data-av-hint="Let’s go!">
         <span className="next__top">
           <span className="next__k">Next</span>
           <span className="next__note">{note}</span>

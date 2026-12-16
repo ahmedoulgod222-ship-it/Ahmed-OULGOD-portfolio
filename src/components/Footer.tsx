@@ -7,7 +7,7 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
   }
   return (
-    <footer className="footer">
+    <footer className="footer" data-av="thumbs" data-av-say="Thanks for stopping by!" data-av-dock="right">
       <div className="wrap">
         <div className="footer__grid">
           <p className="footer__sign">

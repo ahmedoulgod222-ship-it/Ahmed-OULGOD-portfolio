@@ -4,6 +4,7 @@ import { AREAS, JOURNEY } from '@/content'
 import { useReducedMotion, useScrollProgress, useTyped } from '@/hooks'
 import terminal from '@/assets/art/terminal.webp'
 import floppy from '@/assets/art/floppy.webp'
+import { AvatarSlot } from '@/avatar/Avatar'
 
 function Path() {
   const ref = useRef<HTMLDivElement>(null)
@@ -56,20 +57,21 @@ export default function Journey() {
               <Split text="at a time." start={720} />
             </span>
           </h1>
-          <p className="jr-hero__lede rv">No job titles to list yet — just the path so far, and where it’s heading.</p>
+          <p className="jr-hero__lede rv">The path so far, step by step — and where it’s heading.</p>
           <img className="jr-hero__terminal" src={terminal} alt="" decoding="async" />
           <img className="jr-hero__floppy" src={floppy} alt="" decoding="async" />
+          <AvatarSlot className="av-slot--journey" pose="read" say="Reading the log…" side="right" />
         </div>
       </section>
 
-      <section className="route" aria-label="The path so far">
+      <section className="route" aria-label="The path so far" data-av="think" data-av-say="One step at a time.">
         <div className="wrap">
           <Kicker n="03">The path so far</Kicker>
           <Path />
         </div>
       </section>
 
-      <section className="syllabus" aria-labelledby="syllabus-title">
+      <section className="syllabus" aria-labelledby="syllabus-title" data-av="laptop" data-av-say="What I’m working on.">
         <div className="wrap">
           <div className="syllabus__head">
             <Kicker n="→">Focus areas</Kicker>
@@ -97,7 +99,7 @@ export default function Journey() {
         </div>
       </section>
 
-      <NextPage to="/contact" label="Contact" note="Chapter 04" title={<>Let’s <em>talk</em></>} />
+      <NextPage to="/contact" label="Contact" note="Chapter 04" say="Let’s talk →" title={<>Let’s <em>talk</em></>} />
     </>
   )
 }

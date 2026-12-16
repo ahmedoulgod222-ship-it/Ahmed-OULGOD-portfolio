@@ -21,6 +21,7 @@ import padlock from '@/assets/hero/dev-padlock.webp'
 import cat from '@/assets/hero/dev-cat.webp'
 import { useReducedMotion, useTyped } from '@/hooks'
 import { Link } from '@/router'
+import { AvatarSlot } from '@/avatar/Avatar'
 
 /*
  * DESIGNER × DEVELOPER hero.
@@ -200,7 +201,7 @@ export default function Hero() {
           </svg>
         </p>
         <p className="hero__desc">I build digital experiences and explore how technology works.</p>
-        <Link to="/work" className="hero__link hero__link--hand">
+        <Link to="/work" className="hero__link hero__link--hand" data-av-hover="point" data-av-hint="Right this way!">
           see my work →
         </Link>
       </div>
@@ -224,6 +225,7 @@ export default function Hero() {
           <span className="term-dim">$</span> cd ./journey
         </Link>
       </div>
+      <AvatarSlot className="av-slot--home" pose="thumbs" say="Hi, I’m Ahmed!" side="top" />
     </section>
   )
 }

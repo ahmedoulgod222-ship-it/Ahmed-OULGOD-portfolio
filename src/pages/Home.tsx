@@ -31,7 +31,7 @@ function Contents() {
     el.style.setProperty('--fy', `${e.clientY - r.top}px`)
   }
   return (
-    <section className="toc" aria-labelledby="toc-title">
+    <section className="toc" aria-labelledby="toc-title" data-av="think" data-av-say="Where shall we start?">
       <div className="wrap">
         <Kicker n="00">Contents</Kicker>
         <h2 id="toc-title" className="toc__title rv">
@@ -81,7 +81,7 @@ function Statement() {
   useScrollProgress(ref, '--p', 0.35)
   const words = STATEMENT.split(' ')
   return (
-    <section ref={ref} className="statement" aria-label="In short" style={{ '--n': words.length } as CSSProperties}>
+    <section ref={ref} className="statement" aria-label="In short" data-av="glasses" data-av-say="That’s the whole idea." style={{ '--n': words.length } as CSSProperties}>
       <div className="wrap">
         <p className="statement__text">
           <span className="sr-only">{STATEMENT}</span>
@@ -103,7 +103,7 @@ function Statement() {
 
 function LiveWork() {
   return (
-    <section className="live" aria-labelledby="live-title">
+    <section className="live" aria-labelledby="live-title" data-av="point" data-av-say="These are live. Take a look!">
       <div className="wrap">
         <div className="live__head">
           <Kicker n="✦">Live on the web</Kicker>
@@ -114,7 +114,7 @@ function LiveWork() {
         <ul className="live__list">
           {FEATURED.map((p, i) => (
             <li key={p.name} className="rv" style={{ '--i': i } as CSSProperties}>
-              <Link to={`/work#${slug(p.name)}`} className="live__row">
+              <Link to={`/work#${slug(p.name)}`} className="live__row" data-av-hover="point" data-av-hint="Open the case study →">
                 <span className="live__n">0{i + 1}</span>
                 <span className="live__name">{p.name}</span>
                 <span className="live__type">{p.type}</span>
@@ -137,7 +137,7 @@ export default function Home() {
       <Contents />
       <Statement />
       <LiveWork />
-      <NextPage to="/about" label="About" note="Chapter 01" title={<>Who’s <em>behind it?</em></>} />
+      <NextPage to="/about" label="About" note="Chapter 01" say="Want the full story?" title={<>Who’s <em>behind it?</em></>} />
     </>
   )
 }

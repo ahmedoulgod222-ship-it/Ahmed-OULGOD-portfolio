@@ -3,6 +3,7 @@ import { Kicker, NextPage, Scribble, Split } from '@/components/ui'
 import { EDUCATION, FACTS, TOOLBOX } from '@/content'
 import penguin from '@/assets/hero/dev-penguin.webp'
 import eye from '@/assets/hero/art-eye.webp'
+import { AvatarSlot } from '@/avatar/Avatar'
 
 export default function About() {
   const [current, ...rest] = EDUCATION
@@ -27,6 +28,7 @@ export default function About() {
             </svg>
           </p>
           <img className="ab-hero__eye" src={eye} alt="" decoding="async" />
+          <AvatarSlot className="av-slot--about" pose="glasses" say="Here’s my file →" side="left" sayShort="My file ↓" sideSmall="top" />
 
           <aside className="idcard" aria-label="Quick facts">
             <div className="idcard__head">
@@ -50,7 +52,7 @@ export default function About() {
       </section>
 
       {/* The story, editorial */}
-      <section className="story" aria-labelledby="story-title">
+      <section className="story" aria-labelledby="story-title" data-av="think" data-av-say="How could this break?">
         <div className="wrap story__grid">
           <div className="story__side">
             <Kicker>The story</Kicker>
@@ -87,7 +89,7 @@ export default function About() {
       </section>
 
       {/* Education */}
-      <section className="edu" aria-labelledby="edu-title">
+      <section className="edu" aria-labelledby="edu-title" data-av="read" data-av-say="Studying at 1337.">
         <div className="wrap">
           <Kicker n="02">Education</Kicker>
           <h2 id="edu-title" className="sr-only">
@@ -120,7 +122,7 @@ export default function About() {
       </section>
 
       {/* Toolbox as typography */}
-      <section className="tools" aria-labelledby="tools-title">
+      <section className="tools" aria-labelledby="tools-title" data-av="laptop" data-av-say="My everyday toolkit.">
         <div className="wrap">
           <Kicker n="03">Toolbox</Kicker>
           <h2 id="tools-title" className="tools__title rv">
@@ -136,7 +138,7 @@ export default function About() {
         </div>
       </section>
 
-      <NextPage to="/work" label="Work" note="Chapter 02" title={<>Selected <em>work</em></>} />
+      <NextPage to="/work" label="Work" note="Chapter 02" say="Now, the work." title={<>Selected <em>work</em></>} />
     </>
   )
 }

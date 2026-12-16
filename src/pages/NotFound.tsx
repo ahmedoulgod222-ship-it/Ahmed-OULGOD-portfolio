@@ -1,4 +1,5 @@
 import { Link, ROUTES, useRouter } from '@/router'
+import { AvatarSlot } from '@/avatar/Avatar'
 
 export default function NotFound() {
   const { path } = useRouter()
@@ -19,6 +20,7 @@ export default function NotFound() {
         <h1 id="page-title" tabIndex={-1} className="nf__title">
           This page <em>doesn’t exist.</em>
         </h1>
+        <AvatarSlot className="av-slot--nf" pose="shush" say="Shh… nobody saw this." side="left" />
         <ul className="nf__links">
           {ROUTES.map((r) => (
             <li key={r.id}>

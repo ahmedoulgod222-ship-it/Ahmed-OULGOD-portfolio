@@ -4,6 +4,7 @@ import { Kicker, NextPage, Split } from '@/components/ui'
 import { LINKS } from '@/content'
 import keyboard from '@/assets/art/keyboard.webp'
 import cat from '@/assets/hero/dev-cat.webp'
+import { AvatarSlot } from '@/avatar/Avatar'
 
 const RING = 'SOFTWARE DEVELOPER · BASED IN MOROCCO · 1337 · '
 
@@ -13,6 +14,7 @@ export default function Contact() {
     try {
       await navigator.clipboard.writeText(LINKS.email)
       setCopied(true)
+      window.dispatchEvent(new CustomEvent('av:react', { detail: { pose: 'cheer', say: 'Copied! Talk soon.', ms: 2200 } }))
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
       window.location.href = `mailto:${LINKS.email}`
@@ -44,6 +46,7 @@ export default function Contact() {
             mind — I’d love to hear it.
           </p>
           <img className="ct-hero__keys" src={keyboard} alt="" decoding="async" />
+          <AvatarSlot className="av-slot--contact" pose="thumbs" say="Let’s build something." side="left-low" />
 
           <div className="postmark" aria-hidden="true">
             <svg viewBox="0 0 200 200">
@@ -61,11 +64,11 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="ct-main" aria-label="Ways to reach me">
+      <section className="ct-main" aria-label="Ways to reach me" data-av="point" data-av-say="The best way to reach me.">
         <div className="wrap">
           <div className="mail rv">
             <p className="mail__k">Write to</p>
-            <a className="mail__addr" href={`mailto:${LINKS.email}`}>
+            <a className="mail__addr" href={`mailto:${LINKS.email}`} data-av-hover="point" data-av-hint="Say hi!">
               <span>{user}</span>
               <span className="mail__at">@</span>
               <span>{domain}</span>
@@ -97,7 +100,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <NextPage to="/" label="Home" note="Back to the start" title={<>Designer <em>×</em> developer</>} />
+      <NextPage to="/" label="Home" note="Back to the start" say="Back to the start?" title={<>Designer <em>×</em> developer</>} />
     </>
   )
 }

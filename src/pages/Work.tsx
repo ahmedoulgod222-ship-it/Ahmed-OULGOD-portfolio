@@ -4,13 +4,22 @@ import { Kicker, NextPage, Split } from '@/components/ui'
 import { FEATURED, OTHER_WORK, slug, type FeaturedProject } from '@/content'
 import { useScrollProgress } from '@/hooks'
 import motherboard from '@/assets/art/motherboard.webp'
+import { AvatarSlot } from '@/avatar/Avatar'
+
+/** What the avatar says next to each case. Facts only, from the project data. */
+const SAY: Record<string, string> = {
+  aboyaacar: 'A real car-rental platform.',
+  'papla-industrie': 'Built for an industrial business.',
+}
 
 function Case({ p, i }: { p: FeaturedProject; i: number }) {
   const mediaRef = useRef<HTMLDivElement>(null)
   useScrollProgress(mediaRef, '--p', 0.2)
   const id = slug(p.name)
   return (
-    <article id={id} className={`case case--${i % 2 ? 'b' : 'a'}`} aria-labelledby={`${id}-title`}>
+    <article id={id} className={`case case--${i % 2 ? 'b' : 'a'}`}
+      data-av="point"
+      data-av-say={SAY[id]} aria-labelledby={`${id}-title`}>
       <header className="case__head">
         <span className="case__n rv" aria-hidden="true">
           {String(i + 1).padStart(2, '0')}
@@ -63,7 +72,7 @@ function Case({ p, i }: { p: FeaturedProject; i: number }) {
             <dd>{p.host}</dd>
           </div>
         </dl>
-        <a className="case__visit rv" href={p.url} target="_blank" rel="noopener noreferrer">
+        <a className="case__visit rv" data-av-hover="point" data-av-hint="Go on, open it ↗" href={p.url} target="_blank" rel="noopener noreferrer">
           <span>Visit {p.host}</span>
           <ArrowUpRight size={18} />
           <span className="sr-only">(opens in a new tab)</span>
@@ -99,6 +108,7 @@ export default function Work() {
             ))}
           </ol>
           <img className="wk-hero__art" src={motherboard} alt="" decoding="async" />
+          <AvatarSlot className="av-slot--work" pose="laptop" say="Here’s what I’ve built." side="right" sideSmall="left-low" />
         </div>
       </section>
 
@@ -108,7 +118,7 @@ export default function Work() {
         ))}
       </div>
 
-      <section className="also" aria-labelledby="also-title">
+      <section className="also" aria-labelledby="also-title" data-av="glasses" data-av-say="…and this very site.">
         <div className="wrap">
           <Kicker>Also</Kicker>
           <h2 id="also-title" className="sr-only">
@@ -140,7 +150,7 @@ export default function Work() {
         </div>
       </section>
 
-      <NextPage to="/journey" label="Journey" note="Chapter 03" title={<>One step <em>at a time</em></>} />
+      <NextPage to="/journey" label="Journey" note="Chapter 03" say="How I got here →" title={<>One step <em>at a time</em></>} />
     </>
   )
 }

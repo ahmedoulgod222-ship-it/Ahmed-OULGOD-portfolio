@@ -7,6 +7,7 @@ import Work from '@/pages/Work'
 import Journey from '@/pages/Journey'
 import Contact from '@/pages/Contact'
 import NotFound from '@/pages/NotFound'
+import Avatar from '@/avatar/Avatar'
 import { useReveal } from '@/hooks'
 import { RouterProvider, useRouter, type RouteId } from '@/router'
 
@@ -48,6 +49,7 @@ function Shell() {
         <Page />
       </main>
       <Footer />
+      <Avatar />
     </>
   )
 }
