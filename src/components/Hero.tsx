@@ -13,17 +13,21 @@ import shards from '@/assets/hero/doodle-shards.webp'
 import crown from '@/assets/hero/doodle-crown.webp'
 import bulb from '@/assets/hero/dev-bulb.webp'
 import coder from '@/assets/hero/dev-coder.webp'
+import brain from '@/assets/hero/dev-brain.webp'
+import symbols from '@/assets/hero/dev-symbols.webp'
+import monitor from '@/assets/hero/dev-monitor.webp'
+import penguin from '@/assets/hero/dev-penguin.webp'
+import padlock from '@/assets/hero/dev-padlock.webp'
+import cat from '@/assets/hero/dev-cat.webp'
 import { useReducedMotion } from '@/hooks'
 
 /*
  * DESIGNER × DEVELOPER hero.
  * Left world: the supplied ink illustrations and doodles around the painted half.
- * Right world: the supplied tech drawings, a terminal prompt and code lines
- * around the photographic half. Each layer has a parallax depth (px).
- *
- * The circuit-board illustration goes in DEV_LAYERS once a licensed,
- * unwatermarked copy is supplied, e.g.  { id: 'circuit', src: circuit, depth: 14 }
- * (positioned by the `.l-circuit` rule in index.css).
+ * Right world: the supplied tech drawings (brain/circuit, bulb, coder, cat) and
+ * the hand-drawn developer set (symbols, monitor, penguin, padlock), plus a
+ * terminal prompt and code lines around the photographic half.
+ * Each layer has a parallax depth (px); positions live in index.css (.l-<id>).
  */
 
 type Layer = { id: string; src: string; depth: number; tint?: 'ink' | 'orange' | 'red' | 'teal' }
@@ -42,8 +46,14 @@ const DESIGN_LAYERS: Layer[] = [
 ]
 
 const DEV_LAYERS: Layer[] = [
+  { id: 'brain', src: brain, depth: 8 },
+  { id: 'symbols', src: symbols, depth: 30 },
+  { id: 'monitor', src: monitor, depth: 20 },
   { id: 'bulb', src: bulb, depth: 16 },
+  { id: 'penguin', src: penguin, depth: 26 },
+  { id: 'padlock', src: padlock, depth: 22 },
   { id: 'coder', src: coder, depth: 10 },
+  { id: 'cat', src: cat, depth: 18 },
 ]
 
 const CODE = [
@@ -87,7 +97,7 @@ function ArtLayer({ layer, side }: { layer: Layer; side: 'design' | 'dev' }) {
           style={{ WebkitMaskImage: `url(${layer.src})`, maskImage: `url(${layer.src})` }}
         />
       ) : (
-        <img className="layer__art" src={layer.src} alt="" decoding="async" draggable={false} />
+        <img className="layer__art" src={layer.src} alt="" loading="lazy" decoding="async" draggable={false} />
       )}
     </div>
   )

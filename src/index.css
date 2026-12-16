@@ -696,12 +696,62 @@ em {
   --fy: -6px;
   --fr: 0.5deg;
 }
-.l-circuit {
-  /* slot for the licensed circuit-board illustration */
-  left: 58%;
-  top: 4%;
-  width: clamp(90px, 8vw, 140px);
-  opacity: 0.35;
+/* mirror of the ink burst: faint brain/circuit behind the photographic half */
+.l-brain {
+  left: 54.5%;
+  top: 14%;
+  width: clamp(150px, 13vw, 210px);
+  opacity: 0.22;
+  --in: 0.4s;
+  --float: 12s;
+  --fy: -6px;
+  --fr: -1.5deg;
+}
+.l-brain .layer__art {
+  scale: -1 1;
+}
+.l-symbols {
+  left: 66%;
+  top: 14%;
+  width: clamp(96px, 9vw, 150px);
+  --r: -6deg;
+  --in: 1.45s;
+  --float: 6s;
+  --fr: 4deg;
+}
+.l-monitor {
+  left: 78.5%;
+  top: 12.5%;
+  width: clamp(80px, 7.2vw, 120px);
+  --r: 5deg;
+  --in: 1.55s;
+  --float: 8s;
+}
+.l-penguin {
+  left: 79%;
+  top: 49.5%;
+  width: clamp(52px, 4.8vw, 80px);
+  --r: 8deg;
+  --in: 1.75s;
+  --float: 5s;
+  --fr: -7deg;
+}
+.l-padlock {
+  left: 83%;
+  top: 63%;
+  width: clamp(64px, 6vw, 100px);
+  --r: -8deg;
+  --in: 1.85s;
+  --float: 7s;
+}
+.l-cat {
+  left: 81%;
+  top: 87%;
+  width: clamp(96px, 8.5vw, 140px);
+  --r: -4deg;
+  --in: 1.95s;
+  --float: 9s;
+  --fy: -6px;
 }
 .dev-code {
   position: absolute;
@@ -1059,8 +1109,26 @@ em {
     right: -4%;
     width: 24vw;
   }
-  .dev-code {
+  .dev-code,
+  .l-monitor,
+  .l-padlock,
+  .l-cat {
     display: none;
+  }
+  .l-brain {
+    top: 34%;
+    left: 52%;
+    width: 19vw;
+  }
+  .l-symbols {
+    top: 31%;
+    left: 71%;
+    width: 13vw;
+  }
+  .l-penguin {
+    top: 53%;
+    left: 81%;
+    width: 7vw;
   }
 }
 
@@ -1109,8 +1177,16 @@ em {
   .l-coder,
   .l-sparkle,
   .l-puff,
-  .dev-code {
+  .dev-code,
+  .l-brain,
+  .l-penguin {
     display: none;
+  }
+  .l-symbols {
+    top: 61%;
+    left: auto;
+    right: 4%;
+    width: 64px;
   }
   .l-inkburst {
     top: 50%;
@@ -1131,9 +1207,9 @@ em {
     width: 70px;
   }
   .l-bulb {
-    top: 45%;
+    top: 46%;
     right: 3%;
-    width: 64px;
+    width: 52px;
   }
 }
 
