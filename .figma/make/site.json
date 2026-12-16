@@ -1,7 +1,15 @@
 {
-  "description": "Streamline project management with intuitive task tracking and collaboration tools designed for teams to enhance productivity and communication.",
+  "title": "Ahmed Oulgod — Portfolio",
+  "description": "Ahmed Oulgod — beginner developer (Bac 2026) from Morocco, learning cybersecurity, Linux, reverse engineering and full-stack development, and building real websites along the way.",
+  "language": "en",
   "robots": {
-    "index": false
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.svg"
+  },
+  "openGraph": {
+    "image": "https://aoulgod-portfolio.vercel.app/og.jpg"
   },
   "accessibility": {
     "addBypassLinks": false,
