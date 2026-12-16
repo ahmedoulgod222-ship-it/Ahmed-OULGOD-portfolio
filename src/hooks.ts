@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type RefObject } from 'react'
 
 const REDUCED = '(prefers-reduced-motion: reduce)'
 
@@ -15,8 +15,8 @@ export function useReducedMotion() {
   return reduced
 }
 
-/** Adds `is-in` to every `.rv` element once it scrolls into view. */
-export function useReveal() {
+/** Adds `is-in` to every `.rv` element once it scrolls into view. Re-runs when `key` changes (route). */
+export function useReveal(key?: string) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('.rv'))
     if (!('IntersectionObserver' in window)) {
@@ -36,48 +36,44 @@ export function useReveal() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [key])
 }
 
-/** Returns the id of the section currently in the middle band of the viewport. */
-export function useActiveSection(ids: readonly string[]) {
-  const [active, setActive] = useState<string>('')
+/**
+ * Writes the element's scroll progress through the viewport to a CSS variable
+ * (0 = its top enters at the bottom of the screen, 1 = its bottom passes `end` of the screen).
+ */
+export function useScrollProgress(ref: RefObject<HTMLElement | null>, name = '--p', end = 0.5) {
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id)
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    ids.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
-    })
-    return () => io.disconnect()
-  }, [ids])
-  return active
-}
-
-/** True while the element with `id` is still underneath the fixed nav bar. */
-export function useUnderNav(id: string) {
-  const [under, setUnder] = useState(true)
-  useEffect(() => {
-    const el = document.getElementById(id)
+    const el = ref.current
     if (!el) return
-    const onScroll = () => {
-      const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68
-      setUnder(el.getBoundingClientRect().bottom > navH)
+    if (window.matchMedia(REDUCED).matches) {
+      el.style.setProperty(name, '1')
+      return
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight
+      const total = r.height + vh * (1 - end)
+      const p = Math.min(1, Math.max(0, (vh - r.top) / total))
+      el.style.setProperty(name, p.toFixed(4))
+    }
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
     }
-  }, [id])
-  return under
+  }, [ref, name, end])
 }
+
 
 export function useScrolled(offset = 24) {
   const [scrolled, setScrolled] = useState(false)
@@ -89,3 +85,24 @@ export function useScrolled(offset = 24) {
   }, [offset])
   return scrolled
 }
+
+/** Types `text` one character at a time after `delay` ms. */
+export function useTyped(text: string, delay: number, speed: number, enabled: boolean) {
+  const [n, setN] = useState(enabled ? 0 : text.length)
+  useEffect(() => {
+    if (!enabled) {
+      setN(text.length)
+      return
+    }
+    setN(0)
+    let i = 0
+    let timer = window.setTimeout(function tick() {
+      i += 1
+      setN(i)
+      if (i < text.length) timer = window.setTimeout(tick, speed + Math.random() * speed * 0.6)
+    }, delay)
+    return () => window.clearTimeout(timer)
+  }, [text, delay, speed, enabled])
+  return text.slice(0, n)
+}
+

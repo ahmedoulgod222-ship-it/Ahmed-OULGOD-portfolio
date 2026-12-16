@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import { NAV, LINKS } from '@/content'
-import { useActiveSection, useScrolled, useUnderNav } from '@/hooks'
+import { LINKS } from '@/content'
+import { useScrolled } from '@/hooks'
+import { Link, ROUTES, useRouter } from '@/router'
 import { GithubIcon, LinkedInIcon } from './Icons'
 
-const IDS = NAV.map((n) => n.id)
+const PAGES = ROUTES.filter((r) => r.id !== 'home')
 
 export default function Nav() {
   const scrolled = useScrolled()
-  const onLight = useUnderNav('top')
-  const active = useActiveSection(IDS)
+  const { path } = useRouter()
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+
+  // Close the menu whenever the page changes.
+  useEffect(() => setOpen(false), [path])
 
   // Lock scroll, close on Escape, keep focus inside the open menu.
   useEffect(() => {
@@ -45,7 +48,6 @@ export default function Nav() {
     }
   }, [open])
 
-  // Close the overlay if the viewport grows past the mobile breakpoint.
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 900px)')
     const onChange = () => mq.matches && setOpen(false)
@@ -54,30 +56,29 @@ export default function Nav() {
   }, [])
 
   return (
-    <header
-      className={`nav ${scrolled ? 'is-scrolled' : ''} ${onLight && !open ? 'on-light' : ''} ${open ? 'is-open' : ''}`}
-    >
+    <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="nav__inner">
-        <a href="#top" className="nav__brand" aria-label="Ahmed Oulgod — back to top">
+        <Link to="/" className="nav__brand" aria-label="Ahmed Oulgod — home">
           <span className="nav__mark" aria-hidden="true">
             ao<i />
           </span>
           <span className="nav__name">Ahmed Oulgod</span>
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="nav__links">
-          {NAV.map((n) => (
-            <a key={n.id} href={`#${n.id}`} aria-current={active === n.id ? 'true' : undefined}>
-              {n.label}
-            </a>
+          {PAGES.map((r, i) => (
+            <Link key={r.id} to={r.path}>
+              <sup>0{i + 1}</sup>
+              {r.label}
+            </Link>
           ))}
         </nav>
 
         <div className="nav__social">
-          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
             <GithubIcon size={17} />
           </a>
-          <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
             <LinkedInIcon size={16} />
           </a>
         </div>
@@ -99,12 +100,12 @@ export default function Nav() {
       <div id="mobile-menu" ref={panelRef} className="menu" hidden={!open}>
         <nav aria-label="Mobile">
           <ol>
-            {NAV.map((n, i) => (
-              <li key={n.id} style={{ ['--i' as string]: i }}>
-                <a href={`#${n.id}`} onClick={() => setOpen(false)}>
-                  <span className="menu__num">0{i + 1}</span>
-                  {n.label}
-                </a>
+            {ROUTES.map((r, i) => (
+              <li key={r.id} style={{ ['--i' as string]: i }}>
+                <Link to={r.path}>
+                  <span className="menu__num">0{i}</span>
+                  {r.label}
+                </Link>
               </li>
             ))}
           </ol>
@@ -116,6 +117,7 @@ export default function Nav() {
           <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn <span aria-hidden="true">↗</span>
           </a>
+          <a href={`mailto:${LINKS.email}`}>Email</a>
         </div>
       </div>
     </header>

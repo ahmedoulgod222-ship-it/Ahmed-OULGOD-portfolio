@@ -19,7 +19,8 @@ import monitor from '@/assets/hero/dev-monitor.webp'
 import penguin from '@/assets/hero/dev-penguin.webp'
 import padlock from '@/assets/hero/dev-padlock.webp'
 import cat from '@/assets/hero/dev-cat.webp'
-import { useReducedMotion } from '@/hooks'
+import { useReducedMotion, useTyped } from '@/hooks'
+import { Link } from '@/router'
 
 /*
  * DESIGNER × DEVELOPER hero.
@@ -66,26 +67,6 @@ const CODE = [
   'gdb ./binary',
   'sudo ufw enable',
 ]
-
-/** Types `text` one character at a time after `delay` ms. */
-function useTyped(text: string, delay: number, speed: number, enabled: boolean) {
-  const [n, setN] = useState(enabled ? 0 : text.length)
-  useEffect(() => {
-    if (!enabled) {
-      setN(text.length)
-      return
-    }
-    setN(0)
-    let i = 0
-    let timer = window.setTimeout(function tick() {
-      i += 1
-      setN(i)
-      if (i < text.length) timer = window.setTimeout(tick, speed + Math.random() * speed * 0.6)
-    }, delay)
-    return () => window.clearTimeout(timer)
-  }, [text, delay, speed, enabled])
-  return text.slice(0, n)
-}
 
 function ArtLayer({ layer, side }: { layer: Layer; side: 'design' | 'dev' }) {
   const style = { '--depth': layer.depth } as CSSProperties
@@ -219,9 +200,9 @@ export default function Hero() {
           </svg>
         </p>
         <p className="hero__desc">I build digital experiences and explore how technology works.</p>
-        <a href="#work" className="hero__link hero__link--hand">
-          see my work ↓
-        </a>
+        <Link to="/work" className="hero__link hero__link--hand">
+          see my work →
+        </Link>
       </div>
 
       <div className="hero__side hero__side--dev">
@@ -239,9 +220,9 @@ export default function Hero() {
           <span className="developer__cursor" aria-hidden="true" />
         </p>
         <p className="hero__desc">Exploring cybersecurity, Linux, reverse engineering and software development.</p>
-        <a href="#learning" className="hero__link hero__link--term">
-          <span className="term-dim">$</span> cd ./learning
-        </a>
+        <Link to="/journey" className="hero__link hero__link--term">
+          <span className="term-dim">$</span> cd ./journey
+        </Link>
       </div>
     </section>
   )

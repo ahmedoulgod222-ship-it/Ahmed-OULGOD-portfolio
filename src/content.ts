@@ -15,13 +15,8 @@ export const LINKS = {
   repo: 'https://github.com/ahmedoulgod222-ship-it/Ahmed-OULGOD-portfolio',
 } as const
 
-export const NAV = [
-  { id: 'about', label: 'About' },
-  { id: 'learning', label: 'Learning' },
-  { id: 'work', label: 'Work' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'contact', label: 'Contact' },
-] as const
+/** URL-safe id for a project name, e.g. "Papla Industrie" → "papla-industrie". */
+export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 export const FACTS = [
   { k: 'Studying at', v: '1337 Coding School (42 Network)' },
