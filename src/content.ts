@@ -111,12 +111,6 @@ export const FEATURED: FeaturedProject[] = [
 
 export const OTHER_WORK = [
   {
-    name: 'Aluminium Cherif',
-    type: 'Business website & branding',
-    description: 'Business website and branding work for Aluminium Cherif.',
-    url: null as string | null,
-  },
-  {
     name: 'This portfolio',
     type: 'Personal site',
     description: 'Designed and built from scratch with React, TypeScript and Vite.',
