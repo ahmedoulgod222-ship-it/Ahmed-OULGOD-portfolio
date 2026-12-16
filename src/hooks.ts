@@ -58,6 +58,27 @@ export function useActiveSection(ids: readonly string[]) {
   return active
 }
 
+/** True while the element with `id` is still underneath the fixed nav bar. */
+export function useUnderNav(id: string) {
+  const [under, setUnder] = useState(true)
+  useEffect(() => {
+    const el = document.getElementById(id)
+    if (!el) return
+    const onScroll = () => {
+      const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68
+      setUnder(el.getBoundingClientRect().bottom > navH)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [id])
+  return under
+}
+
 export function useScrolled(offset = 24) {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {

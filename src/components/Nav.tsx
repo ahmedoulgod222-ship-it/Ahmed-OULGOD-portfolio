@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { NAV, LINKS } from '@/content'
-import { useActiveSection, useScrolled } from '@/hooks'
+import { useActiveSection, useScrolled, useUnderNav } from '@/hooks'
 import { GithubIcon, LinkedInIcon } from './Icons'
 
 const IDS = NAV.map((n) => n.id)
 
 export default function Nav() {
   const scrolled = useScrolled()
+  const onLight = useUnderNav('top')
   const active = useActiveSection(IDS)
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -53,7 +54,9 @@ export default function Nav() {
   }, [])
 
   return (
-    <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+    <header
+      className={`nav ${scrolled ? 'is-scrolled' : ''} ${onLight && !open ? 'on-light' : ''} ${open ? 'is-open' : ''}`}
+    >
       <div className="nav__inner">
         <a href="#top" className="nav__brand" aria-label="Ahmed Oulgod — back to top">
           <span className="nav__mark" aria-hidden="true">

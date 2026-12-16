@@ -23,14 +23,6 @@ export const NAV = [
   { id: 'contact', label: 'Contact' },
 ] as const
 
-export const EXPLORING = [
-  'linux internals',
-  'web security',
-  'reverse engineering',
-  'full-stack apps',
-  'digital marketing',
-]
-
 export const FACTS = [
   { k: 'Status', v: 'Baccalaureate, class of 2026' },
   { k: 'Based in', v: 'Morocco' },
