@@ -5,7 +5,7 @@ import { LINKS } from '@/content'
 import keyboard from '@/assets/art/keyboard.webp'
 import cat from '@/assets/hero/dev-cat.webp'
 
-const RING = 'STUDENT AT 1337 · BASED IN MOROCCO · OPEN TO LEARN · '
+const RING = 'SOFTWARE DEVELOPER · BASED IN MOROCCO · 1337 · '
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
@@ -40,8 +40,8 @@ export default function Contact() {
             </span>
           </h1>
           <p className="ct-hero__lede rv">
-            Open to learning opportunities, collaborations and website projects. If you have a question, an idea or some
-            advice for someone starting out — I’d love to hear it.
+            Open to opportunities, collaborations and website projects. If you have a question, an idea or a project in
+            mind — I’d love to hear it.
           </p>
           <img className="ct-hero__keys" src={keyboard} alt="" decoding="async" />
 

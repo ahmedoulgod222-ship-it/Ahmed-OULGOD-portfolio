@@ -27,9 +27,9 @@ export const ROUTES: RouteMeta[] = [
     id: 'home',
     path: '/',
     label: 'Home',
-    title: 'Ahmed Oulgod — Designer × Developer · Student at 1337',
+    title: 'Ahmed Oulgod — Software Developer · Designer × Developer',
     description:
-      'Portfolio of Ahmed Oulgod, a student at 1337 Coding School (42 Network) in Morocco, learning cybersecurity, Linux, reverse engineering and full-stack development.',
+      'Portfolio of Ahmed Oulgod, a software developer at 1337 Coding School (42 Network) in Morocco, with interests in cybersecurity, Linux, full-stack development and reverse engineering.',
   },
   {
     id: 'about',
@@ -37,7 +37,7 @@ export const ROUTES: RouteMeta[] = [
     label: 'About',
     title: 'About — Ahmed Oulgod',
     description:
-      'Who Ahmed Oulgod is: a student at 1337 Coding School (42 Network) focused on cybersecurity and Linux, with education and toolbox.',
+      'About Ahmed Oulgod, a software developer at 1337 Coding School (42 Network) focused on cybersecurity and Linux: story, education and toolbox.',
   },
   {
     id: 'work',
@@ -52,14 +52,14 @@ export const ROUTES: RouteMeta[] = [
     label: 'Journey',
     title: 'Journey — Ahmed Oulgod',
     description:
-      'Ahmed Oulgod’s learning journey, from Linux and security fundamentals to studying at 1337, and what he is learning now.',
+      'Ahmed Oulgod’s path as a developer, from Linux and cybersecurity to building real websites and 1337, and the areas he focuses on today.',
   },
   {
     id: 'contact',
     path: '/contact',
     label: 'Contact',
     title: 'Contact — Ahmed Oulgod',
-    description: 'Get in touch with Ahmed Oulgod about learning opportunities, collaborations or website projects.',
+    description: 'Get in touch with Ahmed Oulgod about opportunities, collaborations or website projects.',
   },
 ]
 

@@ -17,7 +17,7 @@ const CHAPTERS = [
 ]
 
 const STATEMENT =
-  'I’m a student at 1337, learning how computers really work — from the Linux shell to the web apps people use every day.'
+  'I’m a software developer who wants to know how computers really work — from the Linux shell to the web apps people use every day.'
 
 /** Table of contents; on fine pointers a drawing for each chapter follows the cursor. */
 function Contents() {
@@ -94,7 +94,7 @@ function Statement() {
           </span>
         </p>
         <p className="statement__hand rv" aria-hidden="true">
-          a beginner — on purpose
+          build it · break it · fix it
         </p>
       </div>
     </section>

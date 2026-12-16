@@ -14,14 +14,14 @@ export default function About() {
           <Kicker n="01">About</Kicker>
           <h1 id="page-title" tabIndex={-1} className="ab-hero__title">
             <span className="disp">
-              <Split text="A beginner," />
+              <Split text="Software developer," />
             </span>
             <span className="serif-i">
-              <Split text="on purpose." start={260} />
+              <Split text="security-minded." start={260} />
             </span>
           </h1>
           <p className="hand ab-hero__note" aria-hidden="true">
-            and honest about it
+            shell first, always
             <svg viewBox="0 0 80 60">
               <path d="M6 8 C 30 6, 56 18, 66 46 M54 40 l12 8 4 -14" />
             </svg>
@@ -30,7 +30,7 @@ export default function About() {
 
           <aside className="idcard" aria-label="Quick facts">
             <div className="idcard__head">
-              <span>ID · Student file</span>
+              <span>ID · Developer file</span>
               <span>1337 · 42</span>
             </div>
             <dl>
@@ -43,7 +43,7 @@ export default function About() {
             </dl>
             <img className="idcard__pet" src={penguin} alt="" loading="lazy" decoding="async" />
             <span className="idcard__stamp" aria-hidden="true">
-              Student
+              Dev
             </span>
           </aside>
         </div>
@@ -55,19 +55,19 @@ export default function About() {
           <div className="story__side">
             <Kicker>The story</Kicker>
             <h2 id="story-title" className="story__title rv">
-              Learning how computers <em>really work.</em>
+              Understanding how computers <em>really work.</em>
             </h2>
           </div>
           <div className="story__body">
             <p className="story__lead rv">
-              I’m a student at 1337, learning how computers really work — from the Linux shell to the web apps people
-              use every day.
+              I’m a software developer at 1337, working across the whole stack of how computers work — from the Linux
+              shell to the web apps people use every day.
             </p>
             <div className="story__cols rv">
               <p>
-                I’m at the start of my journey, and I’m honest about it. At 1337 there are no lectures — most of what I
-                know comes from building things, breaking them, reading documentation, reviewing each other’s work and
-                starting again.
+                At 1337 there are no lectures — what I know comes from building things, breaking them, reading
+                documentation and reviewing each other’s work. It’s a habit I bring to every project: understand it
+                properly, then build it right.
               </p>
               <p>
                 <strong>Cybersecurity</strong> is the direction that pulls me most: understanding how systems fail is the
@@ -124,7 +124,7 @@ export default function About() {
         <div className="wrap">
           <Kicker n="03">Toolbox</Kicker>
           <h2 id="tools-title" className="tools__title rv">
-            Tools I reach for <em>while learning</em>
+            Tools I <em>work with</em>
           </h2>
           <ul className="tools__list rv">
             {TOOLBOX.map((t, i) => (

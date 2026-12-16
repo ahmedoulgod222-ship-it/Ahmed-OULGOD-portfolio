@@ -149,7 +149,7 @@ export default function Hero() {
     <section id="top" ref={heroRef} className="hero" data-focus={focus} aria-labelledby="hero-title">
       <h1 id="hero-title" className="hero__name">
         <span className="dot" aria-hidden="true" />
-        Ahmed Oulgod <span className="hero__name-meta">· Student at 1337 · Morocco</span>
+        Ahmed Oulgod <span className="hero__name-meta">· Software Developer · Morocco</span>
       </h1>
 
       {/* background worlds */}

@@ -254,11 +254,11 @@
   z-index: 1;
 }
 .ab-hero__title .disp {
-  font-size: clamp(3.6rem, 12.5vw, 12rem);
+  font-size: clamp(3.2rem, 7.2vw, 7.6rem);
 }
 .ab-hero__title .serif-i {
-  margin-left: clamp(2rem, 14vw, 13rem);
-  font-size: clamp(4rem, 14vw, 13.5rem);
+  margin-left: clamp(1.5rem, 10vw, 9rem);
+  font-size: clamp(3.4rem, 8.4vw, 8.8rem);
   color: var(--red-ink);
 }
 .ab-hero__note {

@@ -21,15 +21,16 @@ export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 export const FACTS = [
   { k: 'Studying at', v: '1337 Coding School (42 Network)' },
   { k: 'Based in', v: 'Morocco' },
+  { k: 'Role', v: 'Software Developer' },
   { k: 'Main focus', v: 'Cybersecurity & Linux' },
-  { k: 'Learning style', v: 'Project-based, peer-to-peer' },
+  { k: 'Interests', v: 'Full-stack · Reverse engineering' },
 ]
 
 export const AREAS = [
   {
     title: 'Cybersecurity',
-    text: 'How attacks work and how systems are defended against them — networking basics, web security and hardening a Linux machine.',
-    tags: ['Security fundamentals', 'Networking', 'Web security'],
+    text: 'How attacks work and how systems are defended against them — networking, web security and hardening a Linux machine.',
+    tags: ['Security', 'Networking', 'Web security'],
   },
   {
     title: 'Linux',
@@ -43,12 +44,12 @@ export const AREAS = [
   },
   {
     title: 'Reverse engineering',
-    text: 'Reading programs from the outside in — what compiled code actually does, and why. Early days, lots of curiosity.',
+    text: 'Reading programs from the outside in — what compiled code actually does, and why.',
     tags: ['C', 'Low-level'],
   },
   {
     title: 'Software development',
-    text: 'Writing small tools while learning the fundamentals: algorithms, version control and readable code.',
+    text: 'Writing tools and programs with a focus on algorithms, version control and readable, maintainable code.',
     tags: ['C', 'Python', 'Git'],
   },
   {
@@ -109,22 +110,22 @@ export const JOURNEY = [
   {
     stage: 'Foundations',
     title: 'Linux & the command line',
-    text: 'Where it started: switching to Linux, learning the terminal and getting comfortable breaking — and fixing — my own setup.',
+    text: 'Where it started: switching to Linux, living in the terminal and getting comfortable breaking — and fixing — my own setup.',
   },
   {
     stage: 'Security',
-    title: 'Cybersecurity fundamentals',
+    title: 'Cybersecurity',
     text: 'Networks, common vulnerabilities and how they are defended. The question “how could this break?” became the way I look at every system.',
   },
   {
     stage: 'Building',
     title: 'Websites for real businesses',
-    text: 'AboyaaCar and Papla Industrie — learning what it takes to ship something that real people and companies rely on.',
+    text: 'AboyaaCar and Papla Industrie — shipping websites that real people and companies rely on.',
   },
   {
     stage: 'Now',
     title: 'Studying at 1337',
-    text: 'Project-based, peer-to-peer learning at 1337, part of the 42 Network — no lectures, just projects, peer review and a lot of documentation. Still building on the side.',
+    text: 'Project-based, peer-to-peer curriculum at 1337, part of the 42 Network — no lectures, just projects, peer review and a lot of documentation. Still building on the side.',
   },
 ]
 
@@ -138,7 +139,7 @@ export const EDUCATION = [
   },
   {
     when: 'Ongoing',
-    title: 'Self-directed learning',
+    title: 'Independent practice',
     where: 'Documentation, online resources & hands-on practice',
     note: 'Cybersecurity, Linux, reverse engineering and web development alongside the curriculum.',
     status: 'Ongoing',

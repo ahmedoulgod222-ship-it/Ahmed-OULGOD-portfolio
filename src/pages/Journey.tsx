@@ -14,7 +14,7 @@ function Path() {
         <path className="path__ghost" d="M20 0 C 36 120, 4 240, 20 360 S 36 600, 20 720 S 4 900, 20 1000" />
         <path className="path__ink" pathLength={1} d="M20 0 C 36 120, 4 240, 20 360 S 36 600, 20 720 S 4 900, 20 1000" />
       </svg>
-      <ol className="path__list" aria-label="Learning journey">
+      <ol className="path__list" aria-label="Journey">
       {JOURNEY.map((j, i) => {
         const now = i === JOURNEY.length - 1
         return (
@@ -72,12 +72,12 @@ export default function Journey() {
       <section className="syllabus" aria-labelledby="syllabus-title">
         <div className="wrap">
           <div className="syllabus__head">
-            <Kicker n="→">Now learning</Kicker>
+            <Kicker n="→">Focus areas</Kicker>
             <h2 id="syllabus-title" className="syllabus__title rv">
-              What I’m <em>learning.</em>
+              Where I’m <em>going deeper.</em>
             </h2>
             <p className="syllabus__aside rv">
-              Things I’m actively studying and practising — not things I claim to have mastered.
+              The areas I actively work and practise in today.
             </p>
           </div>
           <ol className="syllabus__list">

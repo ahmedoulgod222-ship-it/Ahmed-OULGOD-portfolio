@@ -88,7 +88,7 @@ export default function Work() {
               <sup className="wk-hero__count">({String(FEATURED.length).padStart(2, '0')})</sup>
             </span>
           </h1>
-          <p className="wk-hero__lede rv">Real websites, live on the web — the projects where I learn the most.</p>
+          <p className="wk-hero__lede rv">Real websites, live on the web — built for real businesses and the people who use them.</p>
           <ol className="wk-hero__index rv" aria-label="Projects on this page">
             {FEATURED.map((p, i) => (
               <li key={p.name}>
