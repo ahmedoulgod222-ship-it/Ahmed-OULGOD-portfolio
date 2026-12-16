@@ -9,15 +9,16 @@ export function About() {
 
         <div className="about">
           <p className="about__statement rv">
-            I’m finishing my Baccalaureate in 2026 and teaching myself how computers really work —{' '}
+            I’m a student at 1337, learning how computers really work —{' '}
             <span className="muted">from the Linux shell to the web apps people use every day.</span>
           </p>
 
           <div className="about__body">
             <div className="prose rv">
               <p>
-                I’m at the start of my journey, and I’m honest about it. Most of what I know comes from building
-                things, breaking them, reading documentation and starting again.
+                I’m at the start of my journey, and I’m honest about it. At 1337 there are no lectures — most of
+                what I know comes from building things, breaking them, reading documentation, reviewing each
+                other’s work and starting again.
               </p>
               <p>
                 <strong>Cybersecurity</strong> is the direction that pulls me most: understanding how systems fail is
@@ -99,9 +100,7 @@ export function Journey() {
           {JOURNEY.map((j, i) => (
             <li
               key={j.stage}
-              className={`timeline__item rv ${i === JOURNEY.length - 2 ? 'is-now' : ''} ${
-                i === JOURNEY.length - 1 ? 'is-next' : ''
-              }`}
+              className={`timeline__item rv ${i === JOURNEY.length - 1 ? 'is-now' : ''}`}
             >
               <span className="timeline__stage mono">{j.stage}</span>
               <span className="timeline__node" aria-hidden="true" />

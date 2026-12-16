@@ -24,10 +24,10 @@ export const NAV = [
 ] as const
 
 export const FACTS = [
-  { k: 'Status', v: 'Baccalaureate, class of 2026' },
+  { k: 'Studying at', v: '1337 Coding School (42 Network)' },
   { k: 'Based in', v: 'Morocco' },
   { k: 'Main focus', v: 'Cybersecurity & Linux' },
-  { k: 'Looking toward', v: '1337 (42 Network) & UM6P' },
+  { k: 'Learning style', v: 'Project-based, peer-to-peer' },
 ]
 
 export const AREAS = [
@@ -128,36 +128,24 @@ export const JOURNEY = [
   },
   {
     stage: 'Now',
-    title: 'Final year of the Baccalaureate',
-    text: 'Finishing the Bac in 2026 while continuing to learn and build on the side.',
-  },
-  {
-    stage: 'Next',
-    title: '1337 & UM6P',
-    text: 'The path I’m working toward: 1337, the 42 Network coding school backed by UM6P — project-based, peer-to-peer learning that fits the way I learn best.',
+    title: 'Studying at 1337',
+    text: 'Project-based, peer-to-peer learning at 1337, part of the 42 Network — no lectures, just projects, peer review and a lot of documentation. Still building on the side.',
   },
 ]
 
 export const EDUCATION = [
   {
-    when: '2026',
-    title: 'Baccalaureate',
-    where: 'Morocco',
-    note: 'Final year of high school.',
-    status: 'In progress',
+    when: 'Now',
+    title: '1337 Coding School',
+    where: '42 Network · Morocco',
+    note: 'Project-based, peer-to-peer curriculum: programming, systems and problem solving through projects and peer review.',
+    status: 'Current',
   },
   {
     when: 'Ongoing',
     title: 'Self-directed learning',
     where: 'Documentation, online resources & hands-on practice',
-    note: 'Linux, security, web development and the fundamentals behind them.',
+    note: 'Cybersecurity, Linux, reverse engineering and web development alongside the curriculum.',
     status: 'Ongoing',
-  },
-  {
-    when: 'Next',
-    title: '1337 · 42 Network',
-    where: 'UM6P ecosystem, Morocco',
-    note: 'A goal I’m working toward — not a current enrollment.',
-    status: 'Goal',
   },
 ]

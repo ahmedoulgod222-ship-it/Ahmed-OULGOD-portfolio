@@ -1,5 +1,5 @@
-import portrait560 from '@/assets/split-portrait-560.webp'
-import portrait840 from '@/assets/split-portrait-840.webp'
+import portrait688 from '@/assets/split-portrait-688.webp'
+import portrait1376 from '@/assets/split-portrait-1376.webp'
 import { ArrowDown } from './Icons'
 
 // Low-opacity code fragments behind the photographic (right) half.
@@ -20,7 +20,7 @@ export default function Hero() {
     <section id="top" className="hero" aria-labelledby="hero-title">
       <h1 id="hero-title" className="hero__name">
         <span className="dot" aria-hidden="true" />
-        Ahmed Oulgod <span className="hero__name-meta">· Bac 2026 · Morocco</span>
+        Ahmed Oulgod <span className="hero__name-meta">· Student at 1337 · Morocco</span>
       </h1>
 
       <div className="hero__stage">
@@ -42,12 +42,12 @@ export default function Hero() {
 
         <figure className="hero__portrait hero__in" style={{ ['--d' as string]: 0 }}>
           <img
-            src={portrait840}
-            srcSet={`${portrait560} 560w, ${portrait840} 840w`}
-            sizes="(max-width: 640px) 78vw, (max-width: 1023px) 52vw, 600px"
-            width={840}
-            height={1112}
-            alt="Ahmed Oulgod — split portrait: a hand-painted interpretation on the left, the real photograph on the right"
+            src={portrait1376}
+            srcSet={`${portrait688} 688w, ${portrait1376} 1376w`}
+            sizes="(max-width: 640px) 100vw, (max-width: 1023px) 92vw, 900px"
+            width={688}
+            height={553}
+            alt="Portrait of Ahmed Oulgod split down the middle: a hand-painted interpretation on the left, the real photograph on the right"
             fetchPriority="high"
             decoding="async"
           />
