@@ -408,7 +408,7 @@
   margin: 0;
   font-family: 'Caveat Brush', var(--serif);
   font-weight: 400;
-  font-size: clamp(4.2rem, 8.4vw, 8.8rem);
+  font-size: clamp(2.9rem, 5.7vw, 6rem);
   line-height: 0.82;
   letter-spacing: 0.005em;
   white-space: nowrap;
@@ -593,7 +593,7 @@
     grid-area: dev;
   }
   .designer {
-    font-size: clamp(3.6rem, 10vw, 5.6rem);
+    font-size: clamp(2.5rem, 6.8vw, 3.8rem);
   }
   .developer {
     font-size: clamp(1.9rem, 5vw, 3rem);
@@ -695,7 +695,7 @@
     font-size: clamp(1.25rem, 6.6vw, 1.9rem);
   }
   .designer {
-    font-size: clamp(2.3rem, 11.5vw, 3.2rem);
+    font-size: clamp(1.6rem, 7.8vw, 2.2rem);
   }
   .term-prompt {
     font-size: 0.6rem;

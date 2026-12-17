@@ -85,7 +85,7 @@ function ArtLayer({ layer, side }: { layer: Layer; side: 'design' | 'dev' }) {
   )
 }
 
-const DESIGNER = 'designer'
+const DESIGNER = 'Web Designer'
 
 export default function Hero() {
   const reduced = useReducedMotion()
@@ -193,7 +193,7 @@ export default function Hero() {
         <p className="designer" aria-label={DESIGNER}>
           {DESIGNER.split('').map((ch, i) => (
             <span key={i} aria-hidden="true" style={{ '--i': i } as CSSProperties}>
-              {ch}
+              {ch === ' ' ? '\u00a0' : ch}
             </span>
           ))}
           <svg className="designer__underline" viewBox="0 0 300 24" aria-hidden="true" preserveAspectRatio="none">

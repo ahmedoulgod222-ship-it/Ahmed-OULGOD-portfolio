@@ -1288,7 +1288,7 @@ a.also__row:hover .also__go {
 .mail__addr {
   display: inline-block;
   font-family: var(--display);
-  font-size: clamp(1.45rem, 5.2vw, 5.2rem);
+  font-size: clamp(1.3rem, 4.6vw, 4.6rem);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;

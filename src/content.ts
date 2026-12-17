@@ -11,7 +11,7 @@ import paplaLogo from '@/assets/papla-logo.webp'
 export const LINKS = {
   github: 'https://github.com/ahmedoulgod222-ship-it',
   linkedin: 'https://www.linkedin.com/in/ahmed-oulgod-44787835a/',
-  email: 'ahmed.oulgod@gmail.com',
+  email: 'ahmedoulgod222@gmail.com',
   repo: 'https://github.com/ahmedoulgod222-ship-it/Ahmed-OULGOD-portfolio',
 } as const
 
