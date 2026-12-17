@@ -112,10 +112,29 @@ export default function Systems() {
                 sizes="(min-width: 1024px) 60vw, 100vw"
                 width={1402}
                 height={1122}
-                alt="Ahmed’s avatar at an electronics workbench in safety glasses, soldering a circuit board held under a magnifier. Around him: books on electronics, embedded systems, computer architecture and operating systems, a breadboard with jumper wires, and a screen showing a board layout."
+                alt="Ahmed’s avatar on a white background at his electronics desk, in safety glasses, soldering a circuit board held under a magnifier. On the desk: books on electronics, embedded systems, computer architecture and operating systems, a mug of pens, a solder spool, screwdrivers, a breadboard with jumper wires and his laptop."
                 loading="lazy"
                 decoding="async"
               />
+              <Traces />
+              <div className="sys__block" aria-hidden="true">
+                <p className="sys__block-h">
+                  <span>Disciplines</span>
+                  <span>FIG. 01</span>
+                </p>
+                <ol>
+                  {SYSTEMS.fields.map((f, i) => (
+                    <li key={f} style={{ '--i': i } as CSSProperties}>
+                      <b>{String(i + 1).padStart(2, '0')}</b>
+                      {f}
+                    </li>
+                  ))}
+                </ol>
+                <p className="sys__block-f">
+                  <span>Status</span>
+                  <span>Exploring</span>
+                </p>
+              </div>
               <span className="sys__scan" aria-hidden="true" />
               {SYSTEMS.marks.map((m, i) => (
                 <span
@@ -167,6 +186,38 @@ export default function Systems() {
         </div>
       </div>
     </section>
+  )
+}
+
+/**
+ * Faint PCB traces drawn into the empty white top-left of the figure: tracks with
+ * 45° bends, vias and a small IC footprint. Coordinates are in image pixels.
+ */
+function Traces() {
+  return (
+    <svg className="sys__traces" viewBox="0 0 1402 1122" preserveAspectRatio="none" aria-hidden="true">
+      <g className="sys__tracks">
+        <path pathLength={1} d="M40 120h120l40 40h90" />
+        <path pathLength={1} d="M40 160h96l40 40h40v60l30 30h64" />
+        <path pathLength={1} d="M70 400v-90l40-40h56" />
+        <path pathLength={1} d="M110 440v-60l30-30h110l40-40" />
+        <path pathLength={1} d="M290 160h80l30-30V70" />
+        <path pathLength={1} d="M280 230h100" />
+      </g>
+      <g className="sys__ic">
+        <rect x="200" y="200" width="80" height="56" rx="4" />
+        <path d="M212 200v-10M228 200v-10M244 200v-10M260 200v-10M212 256v10M228 256v10M244 256v10M260 256v10" />
+      </g>
+      <g className="sys__vias">
+        <circle cx="40" cy="120" r="7" />
+        <circle cx="40" cy="160" r="7" />
+        <circle cx="70" cy="400" r="7" />
+        <circle cx="110" cy="440" r="7" />
+        <circle cx="400" cy="70" r="7" />
+        <circle cx="380" cy="230" r="7" />
+        <circle cx="290" cy="310" r="7" />
+      </g>
+    </svg>
   )
 }
 

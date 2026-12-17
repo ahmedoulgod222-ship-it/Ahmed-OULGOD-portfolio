@@ -20,7 +20,7 @@ export type RouteId = 'home' | 'about' | 'work' | 'journey' | 'contact' | 'notfo
 
 type RouteMeta = { id: RouteId; path: string; label: string; title: string; description: string }
 
-export const SITE = 'https://aoulgod-portfolio.vercel.app'
+export const SITE = 'https://ahmed-oulgod-portfolio.vercel.app'
 
 export const ROUTES: RouteMeta[] = [
   {

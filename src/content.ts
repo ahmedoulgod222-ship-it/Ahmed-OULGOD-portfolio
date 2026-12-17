@@ -159,11 +159,13 @@ export const SYSTEMS = {
     { k: 'Exploring', v: 'Hardware, circuits, microcontrollers & technical systems' },
     { k: 'Method', v: 'Invent → experiment → understand' },
   ],
+  /** The four fields named in the figure’s title block. */
+  fields: ['Electronics', 'Systems', 'Robotics', 'Arduino'],
   /** Callouts on the illustration: they describe what is in the picture. */
   marks: [
     { n: '01', label: 'Soldering iron', x: 45.6, y: 71.4 },
     { n: '02', label: 'Helping hands & magnifier', x: 59.2, y: 53.5 },
-    { n: '03', label: 'Board layout on screen', x: 76, y: 37 },
+    { n: '03', label: 'Laptop', x: 90, y: 62 },
     { n: '04', label: 'Breadboard & jumper wires', x: 80, y: 91 },
     { n: '05', label: 'Reading list: electronics, embedded systems, architecture, OS', x: 17, y: 88 },
   ],

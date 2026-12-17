@@ -119,7 +119,10 @@ function LiveWork() {
                 <span className="live__name">{p.name}</span>
                 <span className="live__type">{p.type}</span>
                 <span className="live__peek" aria-hidden="true">
-                  <img src={p.preview.small} alt="" loading="lazy" decoding="async" width={720} height={390} />
+                  {/* Not lazy: the peek is clipped to zero area until hover, so a lazy
+                      image would never load in advance and the first hover would show
+                      an empty frame. Low priority keeps it behind the visible content. */}
+                  <img src={p.preview.small} alt="" decoding="async" fetchPriority="low" width={720} height={390} />
                 </span>
               </Link>
             </li>

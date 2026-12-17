@@ -16,8 +16,8 @@
     linear-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
   background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 68% 42%, #000 15%, transparent 72%);
-  mask-image: radial-gradient(ellipse 62% 58% at 68% 42%, #000 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 34% 42% at 6% 14%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse 34% 42% at 6% 14%, #000 10%, transparent 70%);
   pointer-events: none;
 }
 .sys__grid {
@@ -116,10 +116,9 @@
 .sys__media {
   position: relative;
   aspect-ratio: 1402 / 1122;
-  border: 1.5px solid var(--ink);
-  background: #eef1f4;
-  box-shadow: 9px 9px 0 var(--ink);
+  background: #fff;
   cursor: crosshair;
+  container-type: inline-size;
   clip-path: inset(0 -14px 100% 0);
   transition: clip-path 1.5s var(--ease-io) 0.15s;
 }
@@ -138,6 +137,140 @@
 .sys__fig.is-in .sys__media img {
   transform: none;
 }
+/* PCB traces in the figure’s empty top-left */
+.sys__traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.sys__tracks path {
+  fill: none;
+  stroke: rgba(17, 17, 17, 0.17);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.sys__fig.is-in .sys__tracks path {
+  transition: stroke-dashoffset 1.6s var(--ease) 1.1s;
+  stroke-dashoffset: 0;
+}
+.sys__ic path {
+  fill: none;
+}
+.sys__ic rect {
+  fill: #fff;
+}
+.sys__ic rect,
+.sys__ic path {
+  stroke: rgba(17, 17, 17, 0.28);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+.sys__ic,
+.sys__vias {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease) 2.2s;
+}
+.sys__fig.is-in .sys__ic,
+.sys__fig.is-in .sys__vias {
+  opacity: 1;
+}
+.sys__vias circle {
+  fill: #fff;
+  stroke: var(--teal-ink);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+
+/* the title block, in the empty top-right of the figure */
+.sys__block {
+  position: absolute;
+  z-index: 2;
+  top: 5%;
+  right: 3%;
+  width: 25%;
+  border: 1px solid var(--ink);
+  background: rgba(255, 255, 255, 0.86);
+  font-family: var(--mono);
+  font-size: max(9px, 1.05cqi);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.7s var(--ease) 1.5s, transform 0.7s var(--ease) 1.5s;
+  pointer-events: none;
+}
+.sys__fig.is-in .sys__block {
+  opacity: 1;
+  transform: none;
+}
+.sys__block-h,
+.sys__block-f {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55em 0.8em;
+}
+.sys__block-h {
+  border-bottom: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.sys__block-f {
+  border-top: 1px solid var(--ink);
+  color: var(--mute);
+}
+.sys__block-f span:last-child {
+  color: var(--teal-ink);
+}
+.sys__block ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.sys__block li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.75em 0.8em;
+  font-family: var(--display);
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.sys__block li:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+.sys__block li:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--line);
+}
+.sys__block li b {
+  font-family: var(--mono);
+  font-size: 0.62em;
+  font-weight: 400;
+  color: var(--teal-ink);
+}
+
+@container (max-width: 900px) {
+  .sys__block ol {
+    grid-template-columns: 1fr;
+  }
+  .sys__block li:nth-child(odd) {
+    border-right: 0;
+  }
+  .sys__block li:not(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+  .sys__block li {
+    padding: 0.6em 0.8em;
+  }
+}
+
 /* the scan line that leads the reveal, like a schematic being plotted */
 .sys__scan {
   position: absolute;
@@ -863,6 +996,9 @@
   }
 }
 @media (max-width: 759px) {
+  .sys__block {
+    display: none;
+  }
   .sys__frame {
     padding: 1.9rem 1.3rem 2.2rem;
   }
@@ -905,9 +1041,6 @@
     grid-template-columns: minmax(0, 1fr);
     margin: 0.4rem 1.3rem 0;
   }
-  .sys__media {
-    box-shadow: 6px 6px 0 var(--ink);
-  }
   .gdg__line {
     padding-left: 2.2rem;
   }
@@ -917,6 +1050,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sys__tracks path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .sys__ic,
+  .sys__vias,
+  .sys__block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .sys__frame {
     transform: none;
     transition: none;
