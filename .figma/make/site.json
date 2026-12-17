@@ -9,7 +9,7 @@
     "icon": "/favicon.svg"
   },
   "openGraph": {
-    "image": "https://aoulgod-portfolio.vercel.app/og.jpg"
+    "image": "https://ahmed-oulgod-portfolio.vercel.app/og.jpg"
   },
   "accessibility": {
     "addBypassLinks": false,
